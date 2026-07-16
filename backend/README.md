@@ -85,10 +85,3 @@ php modules/ingest/processors/process_control_file.php /path/to/control_file.txt
   `exports/rdf_exports/` plus 4 non-`.ttl` files: all 500 were skipped, all
   4 were processed, blank/comment lines were ignored correctly.
 
-## ⚠️ Security note (pre-existing, not introduced by this restructure)
-
-`config/db.php`, `config/ingest.php`, `legacy/ingest_supabase_legacy.php`,
-and `modules/users/beans/config.php` all contain **live secrets in
-plaintext** (Postgres password, Firebase key, Supabase service-role keys).
-Recommend rotating these and moving to environment variables /
-a secrets manager independent of this restructure.
