@@ -151,12 +151,3 @@ The system can be further extended with additional semantic and functional enhan
 ## Internship Context
 The enhancements in this repository were developed as part of an internship project at: **CSIR – National Physical Laboratory (CSIR-NPL)**
 The work involved understanding an existing IoT sensor data management system, identifying functional gaps, debugging backend and frontend issues, and developing structured improvements for authentication and calibration data management.
-
----
-
-## Author
-  **Nitya Gosain**
-  
-  - *B.Tech Computer Science and Engineering* 
-  - *Intern, CSIR-National Physical Laboratory*
-  - *Duration: 6 July, 2026 to 3 September,2026*
