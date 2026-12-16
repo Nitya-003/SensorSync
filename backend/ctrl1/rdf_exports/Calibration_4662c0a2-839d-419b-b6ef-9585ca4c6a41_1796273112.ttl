@@ -1,0 +1,45 @@
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix iot: <http://example.org/ns/iot#> .
+@prefix dccs: <https://ptb.de/dccs/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ns0: <d-si:> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+<urn:iot:sensor:11111111-1111-4111-8111-111111111101>
+  a sosa:Sensor ;
+  dc:identifier "11111111-1111-4111-8111-111111111101", "SYS-NPL-01" ;
+  iot:sensorModel "DHT11" ;
+  dccs:identifier "4662c0a2-839d-419b-b6ef-9585ca4c6a41" ;
+  rdfs:label "DHT11 Sensor - Lab 1" ;
+  sosa:observes "Temperature, Relative Humidity" .
+
+<urn:iot:sensormetadata:DHT11>
+  a iot:SensorMetadata ;
+  iot:sensorModel "DHT11" ;
+  dc:identifier "11111111-1111-4111-8111-111111111101" ;
+  iot:describesSensor <urn:iot:sensor:11111111-1111-4111-8111-111111111101> ;
+  iot:sensorType "DHT11" ;
+  dc:manufacturer "Aosong Electronics" .
+
+<urn:iot:calibration:4662c0a2-839d-419b-b6ef-9585ca4c6a41>
+  a dccs:Calibration ;
+  dccs:identifier "4662c0a2-839d-419b-b6ef-9585ca4c6a41" ;
+  dccs:calibrationObject <urn:iot:sensor:11111111-1111-4111-8111-111111111101> ;
+  iot:sensorType "DHT11" ;
+  dccs:performanceDate "2026-12-03T00:00:00" ;
+  dccs:performanceLocation <urn:iot:calibration:4662c0a2-839d-419b-b6ef-9585ca4c6a41:location> ;
+  dccs:reference "SPRT-25" ;
+  dccs:usedMethod "Chamber Comparison" ;
+  ns0:standardUncertainty "0.1" ;
+  iot:coverageFactor "2" ;
+  ns0:expandedUncertainty "0.2" ;
+  iot:distribution "Normal (Gaussian)" ;
+  iot:calibrationStatus "Calibrated" .
+
+<urn:iot:calibration:4662c0a2-839d-419b-b6ef-9585ca4c6a41:location>
+  a dccs:PerformanceLocation ;
+  rdfs:label "CSIR-NPL Viva Lab" ;
+  geo:lat "28.6372" ;
+  geo:long "77.1701" .
+

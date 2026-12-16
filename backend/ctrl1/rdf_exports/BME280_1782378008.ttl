@@ -1,0 +1,70 @@
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix iot: <http://example.org/ns/iot#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix sidf: <http://example.org/ns/sidf#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+<urn:iot:sensor:10a9b136-5a41-46f0-a405-166923e076f0:8e9ea822-9109-48ad-9ec6-c874df0c13e5>
+  a ssn:Sensor ;
+  iot:sensorUniqueId "10a9b136-5a41-46f0-a405-166923e076f0" ;
+  iot:sensorInstanceId "8e9ea822-9109-48ad-9ec6-c874df0c13e5" ;
+  dc:manufacturer "" ;
+  ssn:hasOperatingProperty "" ;
+  sidf:interfaceType "" ;
+  sidf:samplingRate "" ;
+  ssn:hasDeployment <urn:iot:deployment:BME280> ;
+  rdfs:label "4" ;
+  ssn:hasMeasurementRange [
+    iot:minTemperature "" ;
+    iot:maxTemperature ""
+  ], [
+    iot:minHumidity "" ;
+    iot:maxHumidity ""
+  ] .
+
+<urn:iot:deployment:BME280>
+  a ssn:Deployment ;
+  rdfs:label "Unknown_Deployment" ;
+  ssn:onPlatform "Unknown_Platform" .
+
+<urn:iot:location:BME280>
+  a sosa:FeatureOfInterest ;
+  geo:lat "28.637270" ;
+  geo:long "77.170280" .
+
+<urn:iot:obs:BME280-temp-1782378008>
+  a sosa:Observation ;
+  sosa:madeBySensor <urn:iot:sensor:10a9b136-5a41-46f0-a405-166923e076f0:8e9ea822-9109-48ad-9ec6-c874df0c13e5> ;
+  sosa:observedProperty iot:Temperature ;
+  sosa:hasFeatureOfInterest <urn:iot:location:BME280> ;
+  sosa:resultTime "2026-06-25 14:30:06" ;
+  sosa:hasResult <urn:iot:obs:BME280-temp-1782378008:result> ;
+  ssn:hasAccuracy "" ;
+  ssn:hasResolution "" .
+
+<urn:iot:obs:BME280-temp-1782378008:result>
+  a qudt:QuantityValue ;
+  qudt:numericValue "300.08" ;
+  qudt:unit unit:Kelvin ;
+  qudt:quantityKind qudt:ThermodynamicTemperature .
+
+<urn:iot:obs:BME280-humid-1782378008>
+  a sosa:Observation ;
+  sosa:madeBySensor <urn:iot:sensor:10a9b136-5a41-46f0-a405-166923e076f0:8e9ea822-9109-48ad-9ec6-c874df0c13e5> ;
+  sosa:observedProperty iot:Humidity ;
+  sosa:hasFeatureOfInterest <urn:iot:location:BME280> ;
+  sosa:resultTime "2026-06-25 14:30:06" ;
+  sosa:hasResult <urn:iot:obs:BME280-humid-1782378008:result> ;
+  ssn:hasAccuracy "" ;
+  ssn:hasResolution "" .
+
+<urn:iot:obs:BME280-humid-1782378008:result>
+  a qudt:QuantityValue ;
+  qudt:numericValue "41" ;
+  qudt:unit unit:Percent ;
+  qudt:quantityKind qudt:RelativeHumidity .
+

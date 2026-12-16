@@ -1,0 +1,70 @@
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix iot: <http://example.org/ns/iot#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix sidf: <http://example.org/ns/sidf#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+<urn:iot:sensor:4:0>
+  a ssn:Sensor ;
+  iot:sensorUniqueId "4" ;
+  iot:sensorInstanceId "0" ;
+  dc:manufacturer "Bosch Sensortec" ;
+  ssn:hasOperatingProperty "ok" ;
+  sidf:interfaceType "I2C SPI" ;
+  sidf:samplingRate "1Hz" ;
+  ssn:hasDeployment <urn:iot:deployment:BME280> ;
+  rdfs:label "TemperatureHumidityPressureSensor" ;
+  ssn:hasMeasurementRange [
+    iot:minTemperature "0" ;
+    iot:maxTemperature "65"
+  ], [
+    iot:minHumidity "0" ;
+    iot:maxHumidity "100"
+  ] .
+
+<urn:iot:deployment:BME280>
+  a ssn:Deployment ;
+  rdfs:label "Indoor" ;
+  ssn:onPlatform "ESP8266" .
+
+<urn:iot:location:BME280>
+  a sosa:FeatureOfInterest ;
+  geo:lat "28.637270" ;
+  geo:long "77.170280" .
+
+<urn:iot:obs:BME280-temp-1774593539>
+  a sosa:Observation ;
+  sosa:madeBySensor <urn:iot:sensor:4:0> ;
+  sosa:observedProperty iot:Temperature ;
+  sosa:hasFeatureOfInterest <urn:iot:location:BME280> ;
+  sosa:resultTime "2026-03-27 12:08:55" ;
+  sosa:hasResult <urn:iot:obs:BME280-temp-1774593539:result> ;
+  ssn:hasAccuracy "±1°C" ;
+  ssn:hasResolution "0.01" .
+
+<urn:iot:obs:BME280-temp-1774593539:result>
+  a qudt:QuantityValue ;
+  qudt:numericValue "299.86" ;
+  qudt:unit unit:Kelvin ;
+  qudt:quantityKind qudt:ThermodynamicTemperature .
+
+<urn:iot:obs:BME280-humid-1774593539>
+  a sosa:Observation ;
+  sosa:madeBySensor <urn:iot:sensor:4:0> ;
+  sosa:observedProperty iot:Humidity ;
+  sosa:hasFeatureOfInterest <urn:iot:location:BME280> ;
+  sosa:resultTime "2026-03-27 12:08:55" ;
+  sosa:hasResult <urn:iot:obs:BME280-humid-1774593539:result> ;
+  ssn:hasAccuracy "±3% RH" ;
+  ssn:hasResolution "0.008" .
+
+<urn:iot:obs:BME280-humid-1774593539:result>
+  a qudt:QuantityValue ;
+  qudt:numericValue "50" ;
+  qudt:unit unit:Percent ;
+  qudt:quantityKind qudt:RelativeHumidity .
+

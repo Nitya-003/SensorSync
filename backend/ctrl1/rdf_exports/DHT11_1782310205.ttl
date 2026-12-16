@@ -1,0 +1,70 @@
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix iot: <http://example.org/ns/iot#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix sidf: <http://example.org/ns/sidf#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+<urn:iot:sensor:dd5cb0ff-090d-4299-bd98-fababa5e262c:0a77620c-c78c-4012-8672-d95946f78b81>
+  a ssn:Sensor ;
+  iot:sensorUniqueId "dd5cb0ff-090d-4299-bd98-fababa5e262c" ;
+  iot:sensorInstanceId "0a77620c-c78c-4012-8672-d95946f78b81" ;
+  dc:manufacturer "" ;
+  ssn:hasOperatingProperty "" ;
+  sidf:interfaceType "" ;
+  sidf:samplingRate "" ;
+  ssn:hasDeployment <urn:iot:deployment:DHT11> ;
+  rdfs:label "1" ;
+  ssn:hasMeasurementRange [
+    iot:minTemperature "" ;
+    iot:maxTemperature ""
+  ], [
+    iot:minHumidity "" ;
+    iot:maxHumidity ""
+  ] .
+
+<urn:iot:deployment:DHT11>
+  a ssn:Deployment ;
+  rdfs:label "Unknown_Deployment" ;
+  ssn:onPlatform "Unknown_Platform" .
+
+<urn:iot:location:DHT11>
+  a sosa:FeatureOfInterest ;
+  geo:lat "28.637270" ;
+  geo:long "77.170280" .
+
+<urn:iot:obs:DHT11-temp-1782310205>
+  a sosa:Observation ;
+  sosa:madeBySensor <urn:iot:sensor:dd5cb0ff-090d-4299-bd98-fababa5e262c:0a77620c-c78c-4012-8672-d95946f78b81> ;
+  sosa:observedProperty iot:Temperature ;
+  sosa:hasFeatureOfInterest <urn:iot:location:DHT11> ;
+  sosa:resultTime "2026-06-24 19:40:02" ;
+  sosa:hasResult <urn:iot:obs:DHT11-temp-1782310205:result> ;
+  ssn:hasAccuracy "" ;
+  ssn:hasResolution "" .
+
+<urn:iot:obs:DHT11-temp-1782310205:result>
+  a qudt:QuantityValue ;
+  qudt:numericValue "302.95" ;
+  qudt:unit unit:Kelvin ;
+  qudt:quantityKind qudt:ThermodynamicTemperature .
+
+<urn:iot:obs:DHT11-humid-1782310205>
+  a sosa:Observation ;
+  sosa:madeBySensor <urn:iot:sensor:dd5cb0ff-090d-4299-bd98-fababa5e262c:0a77620c-c78c-4012-8672-d95946f78b81> ;
+  sosa:observedProperty iot:Humidity ;
+  sosa:hasFeatureOfInterest <urn:iot:location:DHT11> ;
+  sosa:resultTime "2026-06-24 19:40:02" ;
+  sosa:hasResult <urn:iot:obs:DHT11-humid-1782310205:result> ;
+  ssn:hasAccuracy "" ;
+  ssn:hasResolution "" .
+
+<urn:iot:obs:DHT11-humid-1782310205:result>
+  a qudt:QuantityValue ;
+  qudt:numericValue "53" ;
+  qudt:unit unit:Percent ;
+  qudt:quantityKind qudt:RelativeHumidity .
+
